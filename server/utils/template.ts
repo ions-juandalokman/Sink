@@ -321,3 +321,39 @@ export function generateLandingHtml(link: Link, targetUrl: string, baseUrl: stri
 </body>
 </html>`
 }
+
+export type TeamOptoutState = 'done' | 'removed' | 'invalid'
+
+/** Confirmation page for /_team-optout. */
+export function generateTeamOptoutHtml(state: TeamOptoutState, host: string, locale: RedirectLocale = 'en-US'): string {
+  const t = REDIRECT_TRANSLATIONS[locale]
+  const title = state === 'done' ? t.optoutDone : state === 'removed' ? t.optoutRemoved : t.optoutInvalid
+  const hint = state === 'done' ? `\n        <p>${escape(t.optoutHint).replace('{host}', `<strong>${escape(host)}</strong>`)}</p>` : ''
+  const action = state === 'done' ? `\n        <a class="btn" href="/_team-optout?remove=1">${escape(t.optoutRemove)}</a>` : ''
+  return `<!DOCTYPE html>
+<html lang="${escape(locale)}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="robots" content="noindex, nofollow">
+    <title>${escape(title)}</title>
+    <style>
+      :root{color-scheme:light dark;--bg:#f4f4f5;--card:#fff;--fg:#1c1c1c;--muted:#6b6b6b;--line:rgba(0,0,0,.08)}
+      @media(prefers-color-scheme:dark){:root{--bg:#0f0f0f;--card:#161616;--fg:#f5f5f5;--muted:#9a9a9a;--line:rgba(255,255,255,.08)}}
+      *{margin:0;padding:0;box-sizing:border-box}
+      body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:1rem;background:var(--bg);color:var(--fg)}
+      main{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.5rem;max-width:420px;width:100%}
+      h1{font-size:1.125rem;line-height:1.35;margin-bottom:.5rem}
+      p{font-size:.9375rem;line-height:1.5;color:var(--muted)}
+      p strong{color:var(--fg)}
+      .btn{display:inline-flex;margin-top:1rem;font-size:.875rem;color:var(--fg);text-decoration:underline}
+    </style>
+</head>
+<body>
+    <main>
+        <h1>${escape(title)}</h1>${hint}${action}
+    </main>
+</body>
+</html>`
+}

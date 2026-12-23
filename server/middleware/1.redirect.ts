@@ -194,11 +194,14 @@ export default eventHandler(async (event) => {
 
       event.context.link = link
       let accessLogResult: AccessLogResult | undefined
-      try {
-        accessLogResult = collectAccessLog(event)
-      }
-      catch {
-        console.error({ event: 'access_log.collection.failed' })
+      // Team browsers (signed cookie from /_team-optout) still redirect but are not counted.
+      if (!await isTeamBrowser(event)) {
+        try {
+          accessLogResult = collectAccessLog(event)
+        }
+        catch {
+          console.error({ event: 'access_log.collection.failed' })
+        }
       }
 
       if (accessLogResult) {

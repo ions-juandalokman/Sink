@@ -1,6 +1,9 @@
 <script setup lang="ts">
-import { ChevronsUpDown, LogOut } from '@lucide/vue'
+import { ChevronsUpDown, EyeOff, LogOut } from '@lucide/vue'
+import { toast } from 'vue-sonner'
+import { parseConfiguredDomains } from '#shared/utils/domain'
 import { useSidebar } from '@/components/ui/sidebar'
+import { useAPI } from '@/utils/api'
 
 interface User {
   name: string
@@ -18,6 +21,28 @@ async function openLogoutDialog() {
   menuOpen.value = false
   await nextTick()
   logoutOpen.value = true
+}
+
+const { t } = useI18n()
+const runtimePublic = useRuntimeConfig().public
+
+// Opens the first short-link domain with a signed code so that host can mark this browser
+// as a team browser; its clicks then stop counting in analytics.
+async function excludeBrowserFromStats() {
+  const popup = window.open('about:blank', '_blank')
+  try {
+    const { code } = await useAPI<{ code: string }>('/api/team/optout-code')
+    const host = parseConfiguredDomains(runtimePublic.domains)[0] || window.location.host
+    const url = `https://${host}/_team-optout?code=${encodeURIComponent(code)}`
+    if (popup)
+      popup.location.href = url
+    else
+      window.location.assign(url)
+  }
+  catch {
+    popup?.close()
+    toast.error(t('teamOptout.error'))
+  }
 }
 
 function restoreMenuFocus(event: Event) {
@@ -98,6 +123,10 @@ watch(userEmail, async (email, _previousEmail, onCleanup) => {
             </div>
           </DropdownMenuLabel>
           <DropdownMenuSeparator />
+          <DropdownMenuItem @select="excludeBrowserFromStats">
+            <EyeOff aria-hidden="true" />
+            {{ $t('teamOptout.action') }}
+          </DropdownMenuItem>
           <DropdownMenuItem
             variant="destructive"
             @select.prevent="openLogoutDialog"

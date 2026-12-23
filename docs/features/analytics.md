@@ -53,3 +53,12 @@ This page does **not** use WebSocket. It refreshes about every 10 seconds and pl
 Download filtered stats as CSV from the dashboard or the stats export API (slug, URL, viewers, views, referrers).
 
 Link JSON export is separate — see [Import and Export](./import-export).
+
+## Exclude team clicks
+
+Clicks from your own team, such as testing a new link, can skew the numbers. In the dashboard, open the user menu and choose **Exclude this browser from stats**. Sink opens the first domain in `NUXT_PUBLIC_DOMAINS` (or the current host) with a short-lived signed code. That host stores a signed `sink_team` cookie for 400 days. Short links keep redirecting for that browser, but its clicks are left out of analytics and click webhooks.
+
+- Repeat it once per browser and device. It works on any network, so changing IP addresses don't matter.
+- To count a browser again, open `/_team-optout?remove=1` on the short-link domain.
+- The cookie is signed with `NUXT_SITE_TOKEN`. Changing the token clears every team browser.
+- If you block admin paths on a public short domain, keep `/_team-optout` reachable there. The code itself comes from the authenticated `/api/team/optout-code`.
