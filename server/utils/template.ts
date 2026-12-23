@@ -271,12 +271,17 @@ export function generateLandingHtml(link: Link, targetUrl: string, baseUrl: stri
       h1{font-size:1.25rem;line-height:1.3;letter-spacing:-.01em;margin-bottom:.375rem;overflow-wrap:anywhere}
       .desc{color:var(--muted);font-size:.9375rem;line-height:1.5;margin-bottom:1rem}
       .dest{font-size:.8125rem;color:var(--muted);background:var(--soft);border-radius:8px;padding:.5rem .75rem;overflow-wrap:anywhere;margin-bottom:1.25rem}
+      .countdown{display:flex;align-items:center;gap:1rem}
+      .ring{position:relative;width:56px;height:56px;flex:none}
+      .ring svg{display:block;transform:rotate(-90deg)}
+      .ring circle{fill:none;stroke-width:5}
+      .ring .track{stroke:var(--line)}
+      .ring .arc{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:150.8;stroke-dashoffset:0;animation:drain ${seconds}s linear forwards}
+      .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.125rem;font-weight:600}
+      @keyframes drain{to{stroke-dashoffset:150.8}}
+      @media(prefers-reduced-motion:reduce){.ring .arc{animation:none}}
       .status{font-size:.875rem;color:var(--muted)}
       .status span{font-weight:600;color:var(--fg)}
-      .bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:.625rem}
-      .bar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;animation:shrink ${seconds}s linear forwards}
-      @keyframes shrink{to{transform:scaleX(0)}}
-      @media(prefers-reduced-motion:reduce){.bar i{animation:none}}
       .btn{display:flex;align-items:center;justify-content:center;width:100%;height:44px;margin-top:1rem;border-radius:9px;background:var(--accent);color:#fff;font-size:.9375rem;font-weight:600;text-decoration:none}
       .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     </style>
@@ -286,8 +291,13 @@ export function generateLandingHtml(link: Link, targetUrl: string, baseUrl: stri
         <div class="body">
             <h1>${escape(title)}</h1>${link.description ? `\n            <p class="desc">${escape(link.description)}</p>` : ''}
             <p class="dest">${escape(t.landingDestination)}: ${escape(targetUrl)}</p>
-            <p class="status" aria-live="polite">${countdown}</p>
-            <div class="bar" aria-hidden="true"><i></i></div>
+            <div class="countdown">
+                <div class="ring" aria-hidden="true">
+                    <svg width="56" height="56" viewBox="0 0 56 56"><circle class="track" cx="28" cy="28" r="24"/><circle class="arc" cx="28" cy="28" r="24"/></svg>
+                    <b id="landing-ring-seconds">${seconds}</b>
+                </div>
+                <p class="status" aria-live="polite">${countdown}</p>
+            </div>
             <a id="landing-go" class="btn" href="${escape(targetUrl)}">${escape(t.landingContinue)}</a>
         </div>
     </main>
@@ -295,10 +305,12 @@ export function generateLandingHtml(link: Link, targetUrl: string, baseUrl: stri
       (function () {
         var left = ${seconds}
         var label = document.getElementById('landing-seconds')
+        var ring = document.getElementById('landing-ring-seconds')
         var target = document.getElementById('landing-go').href
         var timer = setInterval(function () {
           left -= 1
           if (label) label.textContent = String(Math.max(left, 0))
+          if (ring) ring.textContent = String(Math.max(left, 0))
           if (left <= 0) {
             clearInterval(timer)
             location.replace(target)
