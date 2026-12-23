@@ -1048,6 +1048,7 @@ describe('timed landing page', () => {
     expect(html).toContain('content="5;url=https://example.com/landing-target"')
     expect(html).toContain('Lanjutkan sekarang')
     expect(html).toContain('<span id="landing-seconds">5</span>')
+    expect(html).toContain('<b id="landing-ring-seconds">5</b>')
     expect(html).not.toContain('display:none')
 
     const bot = await fetch(`/${tagged}`, { redirect: 'manual', headers: { 'User-Agent': 'Twitterbot/1.0' } })

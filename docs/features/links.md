@@ -121,6 +121,6 @@ You can change the default redirect code (default `301`), ask browsers not to ca
 
 ## Timed landing page
 
-Show a short branded page before the redirect, for example to announce an event. Set `NUXT_LANDING_SECONDS` (1-60) and add the tag `landing` (or your `NUXT_LANDING_TAG`) to a link. Browsers then see the link's title, description and image with a countdown and a **Continue now** button, and are redirected when the countdown ends. Social bots still get the OpenGraph preview, and proxied or cloaked links keep their own behavior.
+Show a short branded page before the redirect, for example to announce an event. Set `NUXT_LANDING_SECONDS` (1-60) and add the tag `landing` (or your `NUXT_LANDING_TAG`) to a link. Browsers then see the link's title, description and image with a countdown ring and a **Continue now** button, and are redirected when the countdown ends. Social bots still get the OpenGraph preview, and proxied or cloaked links keep their own behavior.
 
 Branding is optional: `NUXT_LANDING_BRAND_NAME`, `NUXT_LANDING_BRAND_LOGO` and `NUXT_LANDING_BRAND_COLOR`. See [configuration](/configuration/#advanced-defaults-usually-leave-alone).
