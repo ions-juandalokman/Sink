@@ -117,4 +117,10 @@ Set `NUXT_OUTBOUND_TRUSTED_ORIGINS` to comma-separated trusted origins such as `
 
 ## Site-wide redirect options
 
-You can change the default redirect code (default `301`), ask browsers not to cache redirects, redirect the homepage (`NUXT_PUBLIC_HOME_URL`), and redirect unknown short codes (`NUXT_NOT_FOUND_REDIRECT`, always **302**). See [configuration](/configuration/#advanced-defaults).
+You can change the default redirect code (default `301`), ask browsers not to cache redirects, redirect the homepage (`NUXT_PUBLIC_HOME_URL`), and redirect unknown short codes (`NUXT_NOT_FOUND_REDIRECT`, always **302**). See [configuration](/configuration/#advanced-defaults-usually-leave-alone).
+
+## Timed landing page
+
+Show a short branded page before the redirect, for example to announce an event. Set `NUXT_LANDING_SECONDS` (1-60) and add the tag `landing` (or your `NUXT_LANDING_TAG`) to a link. Browsers then see the link's title, description and image with a countdown and a **Continue now** button, and are redirected when the countdown ends. Social bots still get the OpenGraph preview, and proxied or cloaked links keep their own behavior.
+
+Branding is optional: `NUXT_LANDING_BRAND_NAME`, `NUXT_LANDING_BRAND_LOGO` and `NUXT_LANDING_BRAND_COLOR`. See [configuration](/configuration/#advanced-defaults-usually-leave-alone).

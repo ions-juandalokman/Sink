@@ -134,6 +134,11 @@ Cleanup requires a completed KV-to-D1 migration and Workers cron (daily at **00:
 | `NUXT_DISABLE_BOT_ACCESS_LOG` | `false`                      | `true` drops detected bots from analytics and webhooks                                                       |
 | `NUXT_DISABLE_AUTO_BACKUP`    | `false`                      | `true` turns off scheduled R2 backups                                                                        |
 | `NUXT_DISABLE_OG`             | `false`                      | `true` disables social media OpenGraph preview cards globally (can be overridden per link)                   |
+| `NUXT_LANDING_SECONDS`        | `0`                          | Seconds to show the landing page before redirecting links tagged `NUXT_LANDING_TAG` (1-60); `0` disables it  |
+| `NUXT_LANDING_TAG`            | `landing`                    | Link tag that opts a link into the landing page                                                              |
+| `NUXT_LANDING_BRAND_NAME`     | empty                        | Name shown at the top of the landing page                                                                    |
+| `NUXT_LANDING_BRAND_LOGO`     | empty                        | Logo URL for the landing page (absolute URL or `/path`)                                                      |
+| `NUXT_LANDING_BRAND_COLOR`    | empty                        | Hex accent color for the landing page button and progress bar, for example `#0b4ea2`                         |
 | `NUXT_AI_MODEL`               | `@cf/qwen/qwen3-30b-a3b-fp8` | Workers AI model                                                                                             |
 | `NUXT_AI_PROMPT`              | built-in                     | Custom slug prompt must keep `{slugRegex}`                                                                   |
 | `NUXT_AI_OG_PROMPT`           | built-in                     | Custom social-preview prompt                                                                                 |
