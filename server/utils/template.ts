@@ -200,3 +200,112 @@ export function generateOgHtml(link: Link, targetUrl: string, baseUrl: string): 
 </body>
 </html>`
 }
+
+export interface LandingHtmlOptions {
+  seconds: number
+  locale?: RedirectLocale
+  brandName?: string
+  brandLogo?: string
+  brandColor?: string
+}
+
+const HEX_COLOR_REGEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i
+
+function isSafeAssetUrl(url: string | undefined): url is string {
+  if (!url)
+    return false
+  if (url.startsWith('/') && !url.startsWith('//'))
+    return true
+  try {
+    const { protocol } = new URL(url)
+    return protocol === 'http:' || protocol === 'https:'
+  }
+  catch {
+    return false
+  }
+}
+
+/**
+ * Timed landing page shown to browsers before redirecting to the target.
+ * Uses the link's title, description and image, then redirects after `seconds`
+ * via script, with a meta refresh as the no-script fallback.
+ */
+export function generateLandingHtml(link: Link, targetUrl: string, baseUrl: string, options: LandingHtmlOptions): string {
+  const { seconds, locale = 'en-US', brandName, brandLogo, brandColor } = options
+  const t = REDIRECT_TRANSLATIONS[locale]
+  const { title, tags } = buildMetaTags(link, baseUrl)
+  const imageUrl = resolveAssetUrl(link.image, baseUrl)
+  const logoUrl = resolveAssetUrl(brandLogo, baseUrl)
+  const accent = brandColor && HEX_COLOR_REGEX.test(brandColor) ? brandColor : '#262626'
+  const host = parseURL(baseUrl).host || ''
+  const countdown = escape(t.landingRedirecting).replace('{seconds}', `<span id="landing-seconds">${seconds}</span>`)
+  const brand = brandName || logoUrl
+    ? `
+        <header class="brand">${isSafeAssetUrl(logoUrl) ? `<img src="${escape(logoUrl)}" alt="" width="36" height="36">` : ''}
+            <div><strong>${escape(brandName || host)}</strong><small>${escape(host)}</small></div>
+        </header>`
+    : ''
+
+  return `<!DOCTYPE html>
+<html lang="${escape(locale)}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="robots" content="noindex">
+    <title>${escape(title)}</title>
+    ${tags}
+    <noscript><meta http-equiv="refresh" content="${seconds};url=${escape(targetUrl)}"></noscript>
+    <style>
+      :root{color-scheme:light dark;--bg:#f4f4f5;--card:#fff;--fg:#1c1c1c;--muted:#6b6b6b;--line:rgba(0,0,0,.08);--soft:#f4f4f5;--accent:${accent}}
+      @media(prefers-color-scheme:dark){:root{--bg:#0f0f0f;--card:#161616;--fg:#f5f5f5;--muted:#9a9a9a;--line:rgba(255,255,255,.08);--soft:rgba(255,255,255,.05)}}
+      *{margin:0;padding:0;box-sizing:border-box;min-width:0}
+      body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:1.5rem 1rem;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+      .card{background:var(--card);border:1px solid var(--line);border-radius:14px;width:100%;max-width:440px;overflow:hidden}
+      .brand{display:flex;align-items:center;gap:.625rem;padding:1rem 1.25rem;border-bottom:1px solid var(--line)}
+      .brand img{width:36px;height:36px;border-radius:9px;object-fit:contain}
+      .brand strong{display:block;font-size:.9375rem;line-height:1.2}
+      .brand small{display:block;font-size:.8125rem;color:var(--muted)}
+      .hero{display:block;width:100%;aspect-ratio:1.91/1;object-fit:cover;background:var(--soft)}
+      .body{padding:1.25rem}
+      h1{font-size:1.25rem;line-height:1.3;letter-spacing:-.01em;margin-bottom:.375rem;overflow-wrap:anywhere}
+      .desc{color:var(--muted);font-size:.9375rem;line-height:1.5;margin-bottom:1rem}
+      .dest{font-size:.8125rem;color:var(--muted);background:var(--soft);border-radius:8px;padding:.5rem .75rem;overflow-wrap:anywhere;margin-bottom:1.25rem}
+      .status{font-size:.875rem;color:var(--muted)}
+      .status span{font-weight:600;color:var(--fg)}
+      .bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:.625rem}
+      .bar i{display:block;height:100%;width:100%;background:var(--accent);transform-origin:left;animation:shrink ${seconds}s linear forwards}
+      @keyframes shrink{to{transform:scaleX(0)}}
+      @media(prefers-reduced-motion:reduce){.bar i{animation:none}}
+      .btn{display:flex;align-items:center;justify-content:center;width:100%;height:44px;margin-top:1rem;border-radius:9px;background:var(--accent);color:#fff;font-size:.9375rem;font-weight:600;text-decoration:none}
+      .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    </style>
+</head>
+<body>
+    <main class="card">${brand}${isSafeAssetUrl(imageUrl) ? `\n        <img class="hero" src="${escape(imageUrl)}" alt="">` : ''}
+        <div class="body">
+            <h1>${escape(title)}</h1>${link.description ? `\n            <p class="desc">${escape(link.description)}</p>` : ''}
+            <p class="dest">${escape(t.landingDestination)}: ${escape(targetUrl)}</p>
+            <p class="status" aria-live="polite">${countdown}</p>
+            <div class="bar" aria-hidden="true"><i></i></div>
+            <a id="landing-go" class="btn" href="${escape(targetUrl)}">${escape(t.landingContinue)}</a>
+        </div>
+    </main>
+    <script>
+      (function () {
+        var left = ${seconds}
+        var label = document.getElementById('landing-seconds')
+        var target = document.getElementById('landing-go').href
+        var timer = setInterval(function () {
+          left -= 1
+          if (label) label.textContent = String(Math.max(left, 0))
+          if (left <= 0) {
+            clearInterval(timer)
+            location.replace(target)
+          }
+        }, 1000)
+      })()
+    </script>
+</body>
+</html>`
+}

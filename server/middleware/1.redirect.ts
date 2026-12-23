@@ -222,6 +222,30 @@ export default eventHandler(async (event) => {
         return sendNoStoreHtml(generateNoOgHtml())
       }
 
+      // Timed landing page: opt-in per link through a tag, browsers only.
+      // Social bots keep the OG preview below; proxied and cloaked links keep their own flow.
+      const landingSeconds = Math.min(Math.max(Math.trunc(Number(runtimeConfig.landingSeconds) || 0), 0), 60)
+      const landingTag = String(runtimeConfig.landingTag || '').trim().toLowerCase()
+      if (
+        landingSeconds > 0
+        && landingTag
+        && link.tags?.includes(landingTag)
+        && event.method === 'GET'
+        && !isSocialBot(userAgent)
+        && !isProxyLink
+        && !link.cloaking
+        && isHttpUrl(finalTargetUrl)
+      ) {
+        const baseUrl = `${getRequestProtocol(event)}://${getRequestHost(event)}`
+        return sendNoStoreHtml(generateLandingHtml(link, finalTargetUrl, baseUrl, {
+          seconds: landingSeconds,
+          locale: getLocale(),
+          brandName: runtimeConfig.landingBrandName,
+          brandLogo: runtimeConfig.landingBrandLogo,
+          brandColor: runtimeConfig.landingBrandColor,
+        }))
+      }
+
       if (deviceRedirectUrl) {
         if (redirectNoStore)
           setHeader(event, 'Cache-Control', 'no-store')

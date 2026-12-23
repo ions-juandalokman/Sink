@@ -1001,3 +1001,68 @@ describe('disable social OpenGraph previews', { concurrent: false }, () => {
     }
   })
 })
+
+describe('timed landing page', () => {
+  const createdSlugs: string[] = []
+
+  beforeAll(async () => {
+    await setLinkStoreD1Mode()
+  })
+
+  afterEach(() => {
+    Object.assign(env, {
+      NUXT_LANDING_SECONDS: '',
+      NUXT_LANDING_BRAND_NAME: '',
+      NUXT_LANDING_BRAND_COLOR: '',
+    })
+  })
+
+  afterAll(async () => {
+    await deleteStoredLinks(createdSlugs)
+  })
+
+  async function createLink(extra: Record<string, unknown>) {
+    const slug = `landing-${crypto.randomUUID().slice(0, 8)}`
+    const response = await postJson('/api/link/create', { url: 'https://example.com/landing-target', slug, ...extra })
+    expect(response.status).toBe(201)
+    createdSlugs.push(slug)
+    return slug
+  }
+
+  it('shows the landing page to browsers for tagged links and keeps other flows unchanged', async () => {
+    Object.assign(env, {
+      NUXT_LANDING_SECONDS: '5',
+      NUXT_LANDING_BRAND_NAME: 'ITB95 <Alumni>',
+      NUXT_LANDING_BRAND_COLOR: 'red;}body{display:none',
+    })
+    const tagged = await createLink({ tags: ['landing'], title: 'Reuni <Akbar>', description: 'Daftar sekarang' })
+    const untagged = await createLink({ title: 'Plain link' })
+
+    const browser = await fetch(`/${tagged}`, { redirect: 'manual', headers: { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'id-ID' } })
+    expect(browser.status).toBe(200)
+    expect(browser.headers.get('Cache-Control')).toBe('no-store')
+    const html = await browser.text()
+    expect(html).toContain('<h1>Reuni &lt;Akbar&gt;</h1>')
+    expect(html).toContain('ITB95 &lt;Alumni&gt;')
+    expect(html).toContain('href="https://example.com/landing-target"')
+    expect(html).toContain('content="5;url=https://example.com/landing-target"')
+    expect(html).toContain('Lanjutkan sekarang')
+    expect(html).toContain('<span id="landing-seconds">5</span>')
+    expect(html).not.toContain('display:none')
+
+    const bot = await fetch(`/${tagged}`, { redirect: 'manual', headers: { 'User-Agent': 'Twitterbot/1.0' } })
+    expect(bot.status).toBe(200)
+    expect(await bot.text()).toContain('content="1;url=https://example.com/landing-target"')
+
+    const plain = await fetch(`/${untagged}`, { redirect: 'manual', headers: { 'User-Agent': 'Mozilla/5.0' } })
+    expect(plain.status).toBe(301)
+  })
+
+  it('redirects tagged links directly while the landing page is disabled', async () => {
+    const tagged = await createLink({ tags: ['landing'] })
+
+    const response = await fetch(`/${tagged}`, { redirect: 'manual', headers: { 'User-Agent': 'Mozilla/5.0' } })
+    expect(response.status).toBe(301)
+    expect(response.headers.get('Location')).toBe('https://example.com/landing-target')
+  })
+})

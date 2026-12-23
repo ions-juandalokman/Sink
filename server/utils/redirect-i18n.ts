@@ -10,6 +10,9 @@ interface RedirectTranslation {
   unsafeTitle: string
   unsafeDesc: string
   goBack: string
+  landingRedirecting: string
+  landingContinue: string
+  landingDestination: string
 }
 
 const REDIRECT_LOCALES = [
@@ -40,6 +43,9 @@ export const REDIRECT_TRANSLATIONS = {
     unsafeTitle: 'Potenziell unsicherer Link',
     unsafeDesc: 'Dieser Link wurde als potenziell unsicher markiert. Gehen Sie mit Vorsicht vor.',
     goBack: 'Zurück',
+    landingRedirecting: 'Sie werden in {seconds} Sekunden weitergeleitet.',
+    landingContinue: 'Jetzt fortfahren',
+    landingDestination: 'Ziel',
   },
   'en-US': {
     passwordTitle: 'Password Required',
@@ -50,6 +56,9 @@ export const REDIRECT_TRANSLATIONS = {
     unsafeTitle: 'Potentially Unsafe Link',
     unsafeDesc: 'This link has been flagged as potentially unsafe. Proceed with caution.',
     goBack: 'Go Back',
+    landingRedirecting: 'You will be redirected in {seconds} seconds.',
+    landingContinue: 'Continue now',
+    landingDestination: 'Destination',
   },
   'fr-FR': {
     passwordTitle: 'Mot de passe requis',
@@ -60,6 +69,9 @@ export const REDIRECT_TRANSLATIONS = {
     unsafeTitle: 'Lien potentiellement dangereux',
     unsafeDesc: 'Ce lien a été signalé comme potentiellement dangereux. Procédez avec prudence.',
     goBack: 'Retour',
+    landingRedirecting: 'Vous serez redirigé dans {seconds} secondes.',
+    landingContinue: 'Continuer maintenant',
+    landingDestination: 'Destination',
   },
   'id-ID': {
     passwordTitle: 'Diperlukan Kata Sandi',
@@ -70,6 +82,9 @@ export const REDIRECT_TRANSLATIONS = {
     unsafeTitle: 'Tautan Berpotensi Tidak Aman',
     unsafeDesc: 'Tautan ini telah ditandai berpotensi tidak aman. Lanjutkan dengan hati-hati.',
     goBack: 'Kembali',
+    landingRedirecting: 'Anda akan diarahkan dalam {seconds} detik.',
+    landingContinue: 'Lanjutkan sekarang',
+    landingDestination: 'Tujuan',
   },
   'it-IT': {
     passwordTitle: 'Password richiesta',
@@ -80,6 +95,9 @@ export const REDIRECT_TRANSLATIONS = {
     unsafeTitle: 'Link potenzialmente non sicuro',
     unsafeDesc: 'Questo link è stato contrassegnato come potenzialmente non sicuro. Procedi con cautela.',
     goBack: 'Indietro',
+    landingRedirecting: 'Verrai reindirizzato tra {seconds} secondi.',
+    landingContinue: 'Continua ora',
+    landingDestination: 'Destinazione',
   },
   'pt-BR': {
     passwordTitle: 'Senha necessária',
@@ -90,6 +108,9 @@ export const REDIRECT_TRANSLATIONS = {
     unsafeTitle: 'Link potencialmente inseguro',
     unsafeDesc: 'Este link foi sinalizado como potencialmente inseguro. Prossiga com cuidado.',
     goBack: 'Voltar',
+    landingRedirecting: 'Você será redirecionado em {seconds} segundos.',
+    landingContinue: 'Continuar agora',
+    landingDestination: 'Destino',
   },
   'pt-PT': {
     passwordTitle: 'Palavra-passe necessária',
@@ -100,6 +121,9 @@ export const REDIRECT_TRANSLATIONS = {
     unsafeTitle: 'Ligação potencialmente insegura',
     unsafeDesc: 'Esta ligação foi assinalada como potencialmente insegura. Prossiga com cuidado.',
     goBack: 'Voltar',
+    landingRedirecting: 'Será redirecionado dentro de {seconds} segundos.',
+    landingContinue: 'Continuar agora',
+    landingDestination: 'Destino',
   },
   'vi-VN': {
     passwordTitle: 'Yêu cầu mật khẩu',
@@ -110,6 +134,9 @@ export const REDIRECT_TRANSLATIONS = {
     unsafeTitle: 'Liên kết có thể không an toàn',
     unsafeDesc: 'Liên kết này đã bị đánh dấu là có thể không an toàn. Hãy thận trọng khi tiếp tục.',
     goBack: 'Quay lại',
+    landingRedirecting: 'Bạn sẽ được chuyển hướng sau {seconds} giây.',
+    landingContinue: 'Tiếp tục ngay',
+    landingDestination: 'Đích đến',
   },
   'zh-CN': {
     passwordTitle: '需要密码',
@@ -120,6 +147,9 @@ export const REDIRECT_TRANSLATIONS = {
     unsafeTitle: '潜在不安全链接',
     unsafeDesc: '此链接已被标记为潜在不安全。请谨慎访问。',
     goBack: '返回',
+    landingRedirecting: '{seconds} 秒后将自动跳转。',
+    landingContinue: '立即前往',
+    landingDestination: '目标地址',
   },
   'zh-TW': {
     passwordTitle: '需要密碼',
@@ -130,6 +160,9 @@ export const REDIRECT_TRANSLATIONS = {
     unsafeTitle: '潛在不安全連結',
     unsafeDesc: '此連結已被標記為潛在不安全。請謹慎訪問。',
     goBack: '返回',
+    landingRedirecting: '{seconds} 秒後將自動跳轉。',
+    landingContinue: '立即前往',
+    landingDestination: '目標網址',
   },
 } as const satisfies Record<RedirectLocale, RedirectTranslation>
 
