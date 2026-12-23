@@ -13,6 +13,11 @@ interface RedirectTranslation {
   landingRedirecting: string
   landingContinue: string
   landingDestination: string
+  optoutDone: string
+  optoutHint: string
+  optoutRemoved: string
+  optoutInvalid: string
+  optoutRemove: string
 }
 
 const REDIRECT_LOCALES = [
@@ -46,6 +51,11 @@ export const REDIRECT_TRANSLATIONS = {
     landingRedirecting: 'Sie werden in {seconds} Sekunden weitergeleitet.',
     landingContinue: 'Jetzt fortfahren',
     landingDestination: 'Ziel',
+    optoutDone: 'Dieser Browser wird nicht mehr in der Klickstatistik gezählt',
+    optoutHint: 'Kurzlinks auf {host} funktionieren weiterhin, aber Klicks aus diesem Browser werden nicht mehr gezählt. Wiederholen Sie dies in jedem Browser und auf jedem Gerät.',
+    optoutRemoved: 'Dieser Browser wird wieder gezählt',
+    optoutInvalid: 'Dieser Ausschlusslink ist abgelaufen. Öffnen Sie ihn erneut im Dashboard.',
+    optoutRemove: 'Diesen Browser wieder zählen',
   },
   'en-US': {
     passwordTitle: 'Password Required',
@@ -59,6 +69,11 @@ export const REDIRECT_TRANSLATIONS = {
     landingRedirecting: 'You will be redirected in {seconds} seconds.',
     landingContinue: 'Continue now',
     landingDestination: 'Destination',
+    optoutDone: 'This browser is excluded from click stats',
+    optoutHint: 'Short links on {host} still work, but clicks from this browser are no longer counted. Repeat this on each browser and device you use.',
+    optoutRemoved: 'This browser is counted again',
+    optoutInvalid: 'This opt-out link has expired. Open it again from the dashboard.',
+    optoutRemove: 'Count this browser again',
   },
   'fr-FR': {
     passwordTitle: 'Mot de passe requis',
@@ -72,6 +87,11 @@ export const REDIRECT_TRANSLATIONS = {
     landingRedirecting: 'Vous serez redirigé dans {seconds} secondes.',
     landingContinue: 'Continuer maintenant',
     landingDestination: 'Destination',
+    optoutDone: 'Ce navigateur est exclu des statistiques de clics',
+    optoutHint: 'Les liens courts sur {host} fonctionnent toujours, mais les clics de ce navigateur ne sont plus comptés. Répétez l’opération sur chaque navigateur et appareil.',
+    optoutRemoved: 'Ce navigateur est de nouveau compté',
+    optoutInvalid: 'Ce lien d’exclusion a expiré. Rouvrez-le depuis le tableau de bord.',
+    optoutRemove: 'Compter à nouveau ce navigateur',
   },
   'id-ID': {
     passwordTitle: 'Diperlukan Kata Sandi',
@@ -85,6 +105,11 @@ export const REDIRECT_TRANSLATIONS = {
     landingRedirecting: 'Anda akan diarahkan dalam {seconds} detik.',
     landingContinue: 'Lanjutkan sekarang',
     landingDestination: 'Tujuan',
+    optoutDone: 'Browser ini dikecualikan dari statistik klik',
+    optoutHint: 'Tautan pendek di {host} tetap berfungsi, tetapi klik dari browser ini tidak lagi dihitung. Ulangi di setiap browser dan perangkat yang Anda gunakan.',
+    optoutRemoved: 'Browser ini dihitung kembali',
+    optoutInvalid: 'Tautan pengecualian ini sudah kedaluwarsa. Buka lagi dari dasbor.',
+    optoutRemove: 'Hitung browser ini lagi',
   },
   'it-IT': {
     passwordTitle: 'Password richiesta',
@@ -98,6 +123,11 @@ export const REDIRECT_TRANSLATIONS = {
     landingRedirecting: 'Verrai reindirizzato tra {seconds} secondi.',
     landingContinue: 'Continua ora',
     landingDestination: 'Destinazione',
+    optoutDone: 'Questo browser è escluso dalle statistiche dei clic',
+    optoutHint: 'I link brevi su {host} funzionano ancora, ma i clic da questo browser non vengono più conteggiati. Ripeti su ogni browser e dispositivo.',
+    optoutRemoved: 'Questo browser viene di nuovo conteggiato',
+    optoutInvalid: 'Questo link di esclusione è scaduto. Aprilo di nuovo dalla dashboard.',
+    optoutRemove: 'Conteggia di nuovo questo browser',
   },
   'pt-BR': {
     passwordTitle: 'Senha necessária',
@@ -111,6 +141,11 @@ export const REDIRECT_TRANSLATIONS = {
     landingRedirecting: 'Você será redirecionado em {seconds} segundos.',
     landingContinue: 'Continuar agora',
     landingDestination: 'Destino',
+    optoutDone: 'Este navegador foi excluído das estatísticas de cliques',
+    optoutHint: 'Os links curtos em {host} continuam funcionando, mas os cliques deste navegador não são mais contados. Repita em cada navegador e dispositivo.',
+    optoutRemoved: 'Este navegador voltou a ser contado',
+    optoutInvalid: 'Este link de exclusão expirou. Abra-o novamente pelo painel.',
+    optoutRemove: 'Contar este navegador novamente',
   },
   'pt-PT': {
     passwordTitle: 'Palavra-passe necessária',
@@ -124,6 +159,11 @@ export const REDIRECT_TRANSLATIONS = {
     landingRedirecting: 'Será redirecionado dentro de {seconds} segundos.',
     landingContinue: 'Continuar agora',
     landingDestination: 'Destino',
+    optoutDone: 'Este navegador foi excluído das estatísticas de cliques',
+    optoutHint: 'As ligações curtas em {host} continuam a funcionar, mas os cliques deste navegador deixam de ser contados. Repita em cada navegador e dispositivo.',
+    optoutRemoved: 'Este navegador volta a ser contado',
+    optoutInvalid: 'Esta ligação de exclusão expirou. Abra-a novamente a partir do painel.',
+    optoutRemove: 'Contar este navegador novamente',
   },
   'vi-VN': {
     passwordTitle: 'Yêu cầu mật khẩu',
@@ -137,6 +177,11 @@ export const REDIRECT_TRANSLATIONS = {
     landingRedirecting: 'Bạn sẽ được chuyển hướng sau {seconds} giây.',
     landingContinue: 'Tiếp tục ngay',
     landingDestination: 'Đích đến',
+    optoutDone: 'Trình duyệt này đã được loại khỏi thống kê lượt nhấp',
+    optoutHint: 'Liên kết rút gọn trên {host} vẫn hoạt động, nhưng lượt nhấp từ trình duyệt này sẽ không được tính. Lặp lại trên mỗi trình duyệt và thiết bị.',
+    optoutRemoved: 'Trình duyệt này được tính lại',
+    optoutInvalid: 'Liên kết loại trừ này đã hết hạn. Hãy mở lại từ bảng điều khiển.',
+    optoutRemove: 'Tính lại trình duyệt này',
   },
   'zh-CN': {
     passwordTitle: '需要密码',
@@ -150,6 +195,11 @@ export const REDIRECT_TRANSLATIONS = {
     landingRedirecting: '{seconds} 秒后将自动跳转。',
     landingContinue: '立即前往',
     landingDestination: '目标地址',
+    optoutDone: '此浏览器已从点击统计中排除',
+    optoutHint: '{host} 上的短链接仍可正常使用，但此浏览器的点击将不再计入。请在每个浏览器和设备上重复此操作。',
+    optoutRemoved: '此浏览器已恢复计数',
+    optoutInvalid: '此排除链接已过期，请从控制台重新打开。',
+    optoutRemove: '恢复统计此浏览器',
   },
   'zh-TW': {
     passwordTitle: '需要密碼',
@@ -163,6 +213,11 @@ export const REDIRECT_TRANSLATIONS = {
     landingRedirecting: '{seconds} 秒後將自動跳轉。',
     landingContinue: '立即前往',
     landingDestination: '目標網址',
+    optoutDone: '此瀏覽器已從點擊統計中排除',
+    optoutHint: '{host} 上的短網址仍可正常使用，但此瀏覽器的點擊將不再計入。請在每個瀏覽器和裝置上重複此操作。',
+    optoutRemoved: '此瀏覽器已恢復計數',
+    optoutInvalid: '此排除連結已過期，請從控制台重新開啟。',
+    optoutRemove: '恢復統計此瀏覽器',
   },
 } as const satisfies Record<RedirectLocale, RedirectTranslation>
 
